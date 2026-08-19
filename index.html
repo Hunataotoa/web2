@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>おみくじアプリ</title>
+    <style>
+        body {
+            text-align: center; /* 全体を真ん中寄せ */
+            padding: 50px;
+            font-family: sans-serif;
+            background-color: #f0f8ff; /* 薄い青色の背景 */
+        }
+        h1 {
+            color: #333;
+        }
+        /* おみくじの結果を表示する部分のデザイン */
+        #result {
+            font-size: 60px; /* 文字を大きく */
+            font-weight: bold;
+            color: #ff4500; /* オレンジがかった赤色 */
+            margin: 30px 0;
+        }
+        /* ボタンのデザイン */
+        button {
+            padding: 15px 40px;
+            font-size: 20px;
+            background-color: #ff6347;
+            color: white;
+            border: none;
+            border-radius: 10px; /* 角を少し丸く */
+            cursor: pointer; /* マウスを乗せると指のマークになる */
+        }
+        button:hover {
+            background-color: #cd5c5c; /* マウスを乗せた時に少し暗くする */
+        }
+    </style>
+</head>
+<body>
+    <h1>今日の運勢は？</h1>
+    
+    <!-- ここに結果が表示されます。最初は「？？？」にしておきます -->
+    <div id="result">？？？</div>
+    
+    <!-- ボタンを押すと、JavaScriptの「drawOmikuji」という命令が動きます -->
+    <button onclick="drawOmikuji()">おみくじを引く！</button>
+
+    <script>
+        function drawOmikuji() {
+            // 1. くじの中身を準備する（言葉を増やしたり変えたりできます）
+            const fortunes = ["大吉！", "中吉", "小吉", "末吉", "凶…"];
+
+            // 2. ランダムな数字を作る（サイコロを振るようなイメージ）
+            const randomNum = Math.floor(Math.random() * fortunes.length);
+
+            // 3. 画面の「result」というIDがついた部分の文字を、選ばれたくじに書き換える
+            document.getElementById("result").innerText = fortunes[randomNum];
+        }
+    </script>
+</body>
+</html>
